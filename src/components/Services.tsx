@@ -14,18 +14,21 @@ export default function Services() {
       description:
         "Planeación integral de bodas exclusivas y experiencias memorables.",
       icon: <Gem size={42} />,
+      href: "/servicios/bodas-premium",
     },
     {
       title: "Eventos Corporativos",
       description:
         "Eventos empresariales diseñados para fortalecer marca y relaciones.",
       icon: <Building2 size={42} />,
+      href: "/servicios/eventos-corporativos",
     },
     {
       title: "Celebraciones Sociales",
       description:
         "Eventos privados, aniversarios y celebraciones personalizadas.",
       icon: <PartyPopper size={42} />,
+      href: "/servicios/celebraciones-sociales",
     },
   ];
 
@@ -63,7 +66,9 @@ export default function Services() {
         <div className="grid md:grid-cols-3 gap-8">
 
           {services.map((service, index) => (
-            <motion.div
+            <motion.a
+              href={service.href}
+              aria-label={`Conoce nuestro servicio de ${service.title}`}
               key={service.title}
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -103,7 +108,7 @@ export default function Services() {
                 {service.description}
               </p>
 
-            </motion.div>
+            </motion.a>
           ))}
 
         </div>
